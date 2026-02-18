@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Startup Pelajar - Platform Pembelajaran Digital Terdepan untuk Generasi Z">
+    <meta name="keywords" content="startup pelajar, edukasi online, kursus digital, belajar online, komunitas pelajar">
+    <meta name="author" content="Startup Pelajar">
+    <meta property="og:title" content="Startup Pelajar - Transformasi Pendidikan Digital">
+    <meta property="og:description" content="Bergabung dengan 10.000+ pelajar yang sudah sukses bersama kami">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://startuppelajar.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>🚀 Startup Pelajar | Platform Pembelajaran Digital #1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --accent-2: #f43f5e;
+            --dark: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-200: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --purple-gradient: linear-gradient(135deg, #8b5cf6, #6366f1, #ec4899);
+            --blue-gradient: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+            --pink-gradient: linear-gradient(135deg, #ec4899, #f43f5e, #ef4444);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.3);
+            --shadow-pink-glow: 0 0 30px rgba(236, 72, 153, 0.3);
+            --border-radius-sm: 8px;
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+            --border-radius-full: 9999px;
+        }
+
+        .dark {
+            --dark: #f8fafc;
+            --dark-800: #e2e8f0;
+            --dark-700: #cbd5e1;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-200: #334155;
+            --glass-bg: rgba(0, 0, 0, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .navbar-light {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow);
+        }
+
+        .navbar-dark {
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow: var(--shadow);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .logo span {
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            font-family: 'Manrope', sans-serif;
+            transition: var(--transition-fast);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .dark .nav-links a {
+            color: var(--dark-800);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--purple-gradient);
+            border-radius: 3px;
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            width: 50px;
+            height: 28px;
+            background: var(--gray-200);
+            border-radius: var(--border-radius-full);
+            display: flex;
+            align-items: center;
+            padding: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            left: 2px;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .dark .theme-toggle::before {
+            transform: translateX(22px);
+            background: var(--dark);
+        }
+
+        .dark .theme-toggle {
+            background: var(--gray);
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: var(--border-radius-full);
+            font-weight: 700;
+            font-family: 'Manrope', sans-serif;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--purple-gradient);
+            z-index: -1;
+            transition: var(--transition);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        .btn-primary {
+            background: var(--purple-gradient);
+            color: white;
+            box-shadow: var(--shadow-glow), var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow), var(--shadow-lg);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--purple-gradient);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover::before {
+            transform: scaleX(1);
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--gray-200);
+        }
+
+        .dark .btn-outline {
+            color: var(--dark-800);
+            border-color: var(--gray);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: var(--border-radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark .hamburger {
+            color: var(--dark-800);
+        }
+
+        .hamburger:hover {
+            background: var(--gray-200);
+        }
+
+        .dark .hamburger:hover {
+            background: var(--gray);
+        }
+
+        /* Hero Section - UPDATED WITH BRIGHTER BACKGROUND */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+            /* Brighter gradient background */
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8e9ff 30%, #f9f4ff 60%, #fef2f8 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 30%),
+                radial-gradient(circle at 85% 75%, rgba(236, 72, 153, 0.12) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 244, 255, 0.85) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--dark);
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-text h1 span {
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 6px;
+            background: var(--purple-gradient);
+            border-radius: 3px;
+        }
+
+        .hero-text p {
+            font-size: 1.35rem;
+            color: var(--dark-700);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            line-height: 1.7;
+            font-weight: 400;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--dark-700);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            transform: translateX(50px);
+            animation: fadeInRight 1s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            animation: float 4s ease-in-out infinite;
+            border: 8px solid white;
+            background: white;
+        }
+
+        .hero-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--pink-gradient);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--border-radius-full);
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-pink-glow);
+            animation: pulse 2s infinite;
+            z-index: 10;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-1 {
+            top: 20%;
+            left: 10%;
+            font-size: 4rem;
+            animation-delay: 0s;
+        }
+
+        .floating-2 {
+            top: 60%;
+            right: 15%;
+            font-size: 3.5rem;
+            animation-delay: 2s;
+        }
+
+        .floating-3 {
+            bottom: 15%;
+            left: 20%;
+            font-size: 3rem;
+            animation-delay: 4s;
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 2rem;
+            background: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark .about {
+            background: var(--dark);
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--purple-gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .about::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -50px;
+            width: 400px;
+            height: 400px;
+            background: var(--pink-gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1.25rem;
+            font-family: 'Space Grotesk', sans-serif;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark .section-title h2 {
+            color: var(--dark-800);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 6px;
+            background: var(--purple-gradient);
+            border-radius: 3px;
+        }
+
+        .section-title p {
+            color: var(--dark-700);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .dark .section-title p {
+            color: var(--gray);
+        }
+
+        .about-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .about-text p {
+            margin-bottom: 1.75rem;
+            color: var(--dark-700);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .dark .about-text p {
+            color: var(--gray);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            border: 8px solid white;
+        }
+
+        .dark .about-image img {
+            border-color: var(--dark-800);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--light) 0%, #e8e9ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark .features {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1f36 100%);
+        }
+
+        .features-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            transition: var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .dark .feature-card {
+            background: var(--dark-800);
+            border-color: var(--gray);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--purple-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.75rem;
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+            color: var(--dark);
+            font-weight: 700;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .dark .feature-card h3 {
+            color: var(--dark-800);
+        }
+
+        .feature-card p {
+            color: var(--dark-700);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .dark .feature-card p {
+            color: var(--gray);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 8rem 2rem;
+            background: var(--light);
+            position: relative;
+        }
+
+        .dark .testimonials {
+            background: var(--dark);
+        }
+
+        .testimonials-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+        }
+
+        .dark .testimonial-card {
+            background: var(--dark-800);
+            border-color: var(--gray);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-content {
+            margin-bottom: 2rem;
+            color: var(--dark-700);
+            font-style: italic;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+        }
+
+        .dark .testimonial-content {
+            color: var(--gray);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .dark .testimonial-author {
+            border-color: var(--gray);
+        }
+
+        .author-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: var(--border-radius-full);
+            background: var(--purple-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            flex-shrink: 0;
+            box-shadow: var(--shadow);
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .dark .author-info h4 {
+            color: var(--dark-800);
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Countdown Section */
+        .countdown {
+            padding: 8rem 2rem;
+            background: var(--purple-gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 30%);
+            z-index: 0;
+        }
+
+        .countdown-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .countdown p {
+            font-size: 1.35rem;
+            opacity: 0.95;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .timer-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            min-width: 150px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .timer-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            font-family: 'Space Grotesk', sans-serif;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .timer-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 600;
+            font-family: 'Manrope', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 8rem 2rem;
+            background: var(--light);
+            position: relative;
+        }
+
+        .dark .gallery {
+            background: var(--dark);
+        }
+
+        .gallery-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition-slow);
+            height: 280px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--purple-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 0.9;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 3rem;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay i {
+            transform: scale(1);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--light) 0%, #e8e9ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark .contact {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1f36 100%);
+        }
+
+        .contact-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 65px;
+            height: 65px;
+            background: var(--purple-gradient);
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .contact-text h4 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 1.25rem;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .dark .contact-text h4 {
+            color: var(--dark-800);
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--dark-700);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .dark .contact-text p, .dark .contact-text a {
+            color: var(--gray);
+        }
+
+        .contact-text a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 65px;
+            height: 65px;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: var(--shadow);
+        }
+
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .social-link.instagram { 
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        .social-link.tiktok { 
+            background: black;
+        }
+        .social-link.whatsapp { 
+            background: #25d366;
+        }
+        .social-link.youtube { 
+            background: #ff0000;
+        }
+
+        .contact-form h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.05rem;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .dark .form-group label {
+            color: var(--dark-800);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius-lg);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            background: white;
+            color: var(--dark);
+        }
+
+        .dark .form-control {
+            background: var(--dark-800);
+            border-color: var(--gray);
+            color: var(--dark-800);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+            padding: 1.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--dark-800);
+            padding: 5rem 2rem 3rem;
+            position: relative;
+        }
+
+        .dark .footer {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--purple-gradient);
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--dark-800);
+            font-weight: 700;
+            font-family: 'Manrope', sans-serif;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .dark .footer-col h3 {
+            color: var(--dark);
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+        }
+
+        .dark .footer-links a {
+            color: var(--dark-700);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover i {
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid var(--gray);
+            margin-top: 3rem;
+            color: var(--gray);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .dark .footer-bottom {
+            border-color: var(--gray-200);
+            color: var(--dark-700);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-text h1 {
+                font-size: 3.75rem;
+            }
+
+            .hero-content,
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .countdown-timer {
+                flex-wrap: wrap;
+            }
+
+            .timer-item {
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2.5rem;
+                flex-direction: column;
+                gap: 1.75rem;
+                box-shadow: var(--shadow-lg);
+                border-radius: var(--border-radius-lg);
+                margin-top: 1rem;
+                animation: fadeInUp 0.3s ease;
+            }
+
+            .dark .nav-links {
+                background: var(--dark-800);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-buttons {
+                gap: 0.5rem;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 25px;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .hero-text p {
+                font-size: 1.15rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo i {
+                font-size: 1.75rem;
+            }
+
+            .hero {
+                padding: 5rem 1.5rem 2rem;
+            }
+
+            .hero-content {
+                gap: 2.5rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text h1::after {
+                width: 60px;
+                bottom: -8px;
+            }
+
+            .hero-text p {
+                font-size: 1.05rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+
+            .stat-number {
+                font-size: 1.75rem;
+            }
+
+            .stat-label {
+                font-size: 0.85rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.25rem;
+            }
+
+            .section-title p {
+                font-size: 1.05rem;
+            }
+
+            .countdown h2 {
+                font-size: 2.5rem;
+            }
+
+            .countdown p {
+                font-size: 1.1rem;
+            }
+
+            .timer-number {
+                font-size: 2.75rem;
+            }
+
+            .timer-label {
+                font-size: 0.95rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.95rem;
+                padding-top: 2rem;
+            }
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            border-radius: var(--border-radius-full);
+            background: var(--purple-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.75rem;
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            z-index: 999;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: var(--shadow-lg), 0 0 40px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Badge/Tag Styles */
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            border-radius: var(--border-radius-full);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-purple {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+        }
+
+        .badge-pink {
+            background: rgba(236, 72, 153, 0.15);
+            color: var(--accent);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 2rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--purple-gradient);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-light">
+        <div class="navbar-container">
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MIDNIGHTMIND STARTUP</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <div class="theme-toggle" id="theme-toggle"></div>
+                <a href="https://wa.me/6281234567890" class="btn btn-outline">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Daftar Sekarang
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-element floating-1">
+            <i class="fas fa-brain"></i>
+        </div>
+        <div class="floating-element floating-2">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        <div class="floating-element floating-3">
+            <i class="fas fa-award"></i>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="badge badge-purple">🚀 TRANSFORMASI DIGITAL</span>
+                <h1><span>Platform Pembelajaran</span><br>Masa Depan</h1>
+                <p>Bergabunglah dengan komunitas 10.000+ pelajar yang sedang mengubah masa depan mereka melalui pembelajaran digital yang inovatif, interaktif, dan menyenangkan.</p>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Mulai Petualanganmu
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i> Lihat Fitur
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="students-count">10.000+</div>
+                        <div class="stat-label">Pelajar Aktif</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="courses-count">500+</div>
+                        <div class="stat-label">Kursus Premium</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="rating">4.9/5</div>
+                        <div class="stat-label">Rating Terbaik</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-badge">
+                    <i class="fas fa-fire"></i> TRENDING 2026
+                </div>
+                <img src="startup.png" alt="Startup Pelajar - Platform Pembelajaran Modern">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>Tentang Startup Pelajar</h2>
+            <p>Platform pembelajaran digital yang dirancang khusus untuk generasi Z yang haus akan ilmu dan inovasi</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Misi Kami: Menciptakan Generasi Pemimpin Masa Depan</h3>
+                <p>Startup Pelajar lahir dari kepedulian terhadap masa depan pendidikan Indonesia. Kami percaya bahwa setiap pelajar memiliki potensi luar biasa yang menunggu untuk dikembangkan melalui pendekatan pembelajaran yang modern dan relevan.</p>
+                <p>Dengan menggabungkan teknologi terkini, metode pembelajaran interaktif, dan mentor berpengalaman, kami menciptakan ekosistem belajar yang tidak hanya informatif tetapi juga menyenangkan dan memotivasi.</p>
+                
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" id="community-count">50.000+</div>
+                        <div class="stat-label">Anggota Komunitas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Tingkat Keberhasilan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Kota Terlayani</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=500&fit=crop&q=80" alt="Tentang Startup Pelajar - Tim Profesional">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>Fitur Unggulan Kami</h2>
+            <p>Temukan berbagai fitur canggih yang akan memaksimalkan potensi belajarmu</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI Learning Assistant</h3>
+                <p>Dibantu oleh kecerdasan buatan yang memahami gaya belajarmu dan memberikan rekomendasi materi yang paling sesuai untuk mempercepat pemahaman.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Komunitas Eksklusif</h3>
+                <p>Bergabung dengan komunitas pelajar berbakat dari seluruh Indonesia, berkolaborasi dalam proyek nyata, dan membangun network yang berharga.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Sertifikat Berlisensi</h3>
+                <p>Dapatkan sertifikat resmi yang diakui industri setelah menyelesaikan program, lengkap dengan QR code verifikasi dan portofolio digital.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Learning</h3>
+                <p>Akses materi kapan saja dan di mana saja melalui aplikasi mobile yang user-friendly dengan fitur offline mode untuk belajar tanpa internet.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Progress Analytics</h3>
+                <p>Pantau perkembangan belajarmu secara real-time dengan dashboard analytics yang menampilkan statistik lengkap dan insight personalisasi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Mentor Berpengalaman</h3>
+                <p>Belajar langsung dari praktisi industri dan akademisi ternama yang siap membimbingmu menuju kesuksesan dengan sesi mentoring eksklusif.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-title">
+            <h2>Apa Kata Mereka?</h2>
+            <p>Testimoni inspiratif dari pelajar yang telah merasakan transformasi bersama kami</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"Startup Pelajar benar-benar mengubah hidup saya! Dari yang awalnya bingung mau kuliah jurusan apa, sekarang saya sudah diterima di kampus impian berkat bimbingan mentor dan materi yang super lengkap."</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AS</div>
+                    <div class="author-info">
+                        <h4>Andi Saputra</h4>
+                        <p>🎓 Diterima di ITB - Teknik Informatika</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"Komunitasnya luar biasa! Saya bisa bertemu dengan teman-teman yang punya passion sama di bidang programming. Sekarang kami bahkan bikin startup bareng dan dapat pendanaan pertama!"</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SN</div>
+                    <div class="author-info">
+                        <h4>Siti Nurhaliza</h4>
+                        <p>🚀 Co-Founder TechStartup.id</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"Materinya sangat up-to-date dan relevan dengan industri. Sertifikat yang saya dapatkan benar-benar membantu saat interview kerja. Terima kasih Startup Pelajar!"</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RF</div>
+                    <div class="author-info">
+                        <h4>Rudi Fauzi</h4>
+                        <p>💼 Software Engineer di Gojek</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown">
+        <div class="countdown-content">
+            <span class="badge badge-pink">
+                <i class="fas fa-gift"></i> PROMO KHUSUS
+            </span>
+            <h2>⏰ Kesempatan Terbatas!</h2>
+            <p>Dapatkan diskon 60% untuk semua paket premium hanya dalam waktu terbatas. Jangan lewatkan kesempatan emas ini untuk mengubah masa depanmu!</p>
+            
+            <div class="countdown-timer" id="countdown-timer">
+                <div class="timer-item">
+                    <div class="timer-number" id="days">00</div>
+                    <div class="timer-label">Hari</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-number" id="hours">00</div>
+                    <div class="timer-label">Jam</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-number" id="minutes">00</div>
+                    <div class="timer-label">Menit</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-number" id="seconds">00</div>
+                    <div class="timer-label">Detik</div>
+                </div>
+            </div>
+            
+            <a href="#contact" class="btn btn-primary" style="margin-top: 2.5rem; padding: 1.1rem 3rem; font-size: 1.2rem;">
+                <i class="fas fa-gift"></i> Ambil Promo Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-title">
+            <h2>Galeri Kegiatan</h2>
+            <p>Momen-momen berharga bersama komunitas Startup Pelajar</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&h=300&fit=crop&q=80" alt="Workshop Programming">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1543269664-76bc3997d9ea?w=400&h=300&fit=crop&q=80" alt="Hackathon Event">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=300&fit=crop&q=80" alt="Mentoring Session">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1516321497487-e288653023d7?w=400&h=300&fit=crop&q=80" alt="Startup Competition">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=300&fit=crop&q=80" alt="Learning Community">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop&q=80" alt="Digital Skills Workshop">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Hubungi Kami</h2>
+            <p>Mari mulai perjalanan transformasimu bersama Startup Pelajar</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informasi Kontak</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Alamat Kantor</h4>
+                            <p>Jl. Pendidikan Digital No. 123, Jakarta Selatan 12345, Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Telepon</h4>
+                            <p><a href="tel:+6281234567890">+62 812-3456-7890</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@startuppelajar.com">info@startuppelajar.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/6281234567890" target="_blank">Chat Langsung via WhatsApp</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://instagram.com/startuppelajar" class="social-link instagram" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://tiktok.com/@startuppelajar" class="social-link tiktok" target="_blank" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://youtube.com/@startuppelajar" class="social-link youtube" target="_blank" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://wa.me/6281234567890" class="social-link whatsapp" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Formulir Pendaftaran</h3>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap <span style="color: var(--danger);">*</span></label>
+                        <input type="text" id="name" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email <span style="color: var(--danger);">*</span></label>
+                        <input type="email" id="email" class="form-control" placeholder="Masukkan email aktif Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Nomor WhatsApp <span style="color: var(--danger);">*</span></label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Contoh: 081234567890" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="school">Asal Sekolah/Kampus</label>
+                        <input type="text" id="school" class="form-control" placeholder="Nama sekolah atau universitas Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Minat Belajar <span style="color: var(--danger);">*</span></label>
+                        <select id="interest" class="form-control" required>
+                            <option value="">Pilih bidang minat Anda</option>
+                            <option value="programming">💻 Programming & Web Development</option>
+                            <option value="design">🎨 Desain Grafis & UI/UX</option>
+                            <option value="business">📈 Bisnis & Kewirausahaan</option>
+                            <option value="data">📊 Data Science & AI</option>
+                            <option value="language">🌐 Bahasa Asing</option>
+                            <option value="other">lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan atau Pertanyaan</label>
+                        <textarea id="message" class="form-control" placeholder="Tulis pesan atau pertanyaan Anda di sini..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.1rem; font-size: 1.1rem;">
+                        <i class="fas fa-paper-plane"></i> Daftar Sekarang - GRATIS!
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Startup Pelajar</h3>
+                <p style="color: var(--gray); line-height: 1.8; margin-top: 1.5rem;">
+                    Platform pembelajaran digital #1 untuk generasi Z yang ingin sukses di era digital. Bergabunglah dengan komunitas pelajar terbesar di Indonesia!
+                </p>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <span style="background: var(--primary); color: white; padding: 0.35rem 1rem; border-radius: var(--border-radius-full); font-weight: 700; font-size: 0.9rem;">
+                        🏆 Terbaik 2026
+                    </span>
+                    <span style="background: var(--accent); color: white; padding: 0.35rem 1rem; border-radius: var(--border-radius-full); font-weight: 700; font-size: 0.9rem;">
+                        ⚡ 10K+ Pelajar
+                    </span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Link Cepat</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> Tentang Kami</a></li>
+                    <li><a href="#features"><i class="fas fa-chevron-right"></i> Fitur Unggulan</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimoni</a></li>
+                    <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Galeri Kegiatan</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Kontak Kami</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+6281234567890"><i class="fas fa-phone"></i> +62 812-3456-7890</a></li>
+                    <li><a href="mailto:info@startuppelajar.com"><i class="fas fa-envelope"></i> info@startuppelajar.com</a></li>
+                    <li><a href="https://wa.me/6281234567890"><i class="fab fa-whatsapp"></i> WhatsApp Support</a></li>
+                    <li><a href="#contact"><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Ikuti Kami</h3>
+                <ul class="footer-links">
+                    <li><a href="https://instagram.com/startuppelajar" target="_blank"><i class="fab fa-instagram"></i> @startuppelajar</a></li>
+                    <li><a href="https://tiktok.com/@startuppelajar" target="_blank"><i class="fab fa-tiktok"></i> @startuppelajar</a></li>
+                    <li><a href="https://youtube.com/@startuppelajar" target="_blank"><i class="fab fa-youtube"></i> Startup Pelajar</a></li>
+                    <li><a href="https://linkedin.com/company/startuppelajar" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MidnighMind Startup Pelajar Smart Beyond Light. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fab" onclick="document.querySelector('#contact').scrollIntoView({behavior: 'smooth'})">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or respect OS preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        
+        if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
+            body.classList.add('dark');
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark');
+            const isDark = body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Update navbar
+            const navbar = document.querySelector('.navbar');
+            if (isDark) {
+                navbar.classList.remove('navbar-light');
+                navbar.classList.add('navbar-dark');
+            } else {
+                navbar.classList.remove('navbar-dark');
+                navbar.classList.add('navbar-light');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const hero = document.querySelector('.hero');
+            const heroHeight = hero.offsetHeight;
+            
+            if (window.scrollY > 50) {
+                if (!navbar.classList.contains('navbar-dark')) {
+                    navbar.classList.add('navbar-light');
+                }
+            } else {
+                if (!body.classList.contains('dark')) {
+                    navbar.classList.remove('navbar-light');
+                }
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const countdownDate = new Date();
+            countdownDate.setDate(countdownDate.getDate() + 3); // 3 days from now
+            
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Form submission with animation
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                school: document.getElementById('school').value,
+                interest: document.getElementById('interest').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Create WhatsApp message
+            const whatsappMessage = `Halo Startup Pelajar!%0A%0ASaya ingin mendaftar:%0A%0A👤 Nama: ${formData.name}%0A📧 Email: ${formData.email}%0A📱 WhatsApp: ${formData.phone}%0A🏫 Asal Sekolah/Kampus: ${formData.school}%0A🎯 Minat Belajar: ${formData.interest}%0A%0A💬 Pesan: ${formData.message || 'Tidak ada pesan tambahan'}`;
+            
+            // Show confetti effect
+            createConfetti();
+            
+            // Open WhatsApp after brief delay
+            setTimeout(() => {
+                window.open(`https://wa.me/6281234567890?text=${whatsappMessage}`, '_blank');
+                
+                // Reset form
+                this.reset();
+                
+                // Show success message
+                alert('🎉 Terima kasih telah mendaftar!\n\nKami akan segera menghubungi Anda via WhatsApp untuk proses selanjutnya. Siapkan diri Anda untuk transformasi belajar yang luar biasa! 🚀');
+            }, 500);
+        });
+
+        // Confetti animation
+        function createConfetti() {
+            const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b', '#3b82f6'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-20px';
+                confetti.style.zIndex = '9999';
+                confetti.style.opacity = '0.8';
+                confetti.style.boxShadow = '0 0 5px rgba(0,0,0,0.2)';
+                
+                document.body.appendChild(confetti);
+                
+                // Animate
+                const animationDuration = Math.random() * 3 + 2;
+                const animationDelay = Math.random() * 1;
+                
+                confetti.style.animation = `fall ${animationDuration}s ease-in ${animationDelay}s forwards`;
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, (animationDuration + animationDelay) * 1000);
+            }
+            
+            // Add keyframes
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Stats animation
+        function animateValue(id, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                if (id === 'rating') {
+                    document.getElementById(id).textContent = '4.9/5';
+                } else {
+                    document.getElementById(id).textContent = value.toLocaleString('id-ID');
+                }
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Initialize stats when section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue('students-count', 0, 10000, 2000);
+                    animateValue('courses-count', 0, 500, 2000);
+                    animateValue('community-count', 0, 50000, 2000);
+                    document.getElementById('rating').textContent = '4.9/5';
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        observer.observe(document.querySelector('.about'));
+
+        // Reveal animations on scroll
+        const revealElements = document.querySelectorAll('.feature-card, .testimonial-card, .gallery-item, .stat-card');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            revealObserver.observe(el);
+        });
+
+        // Progress bars animation
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fills = entry.target.querySelectorAll('.progress-fill');
+                    fills.forEach(fill => {
+                        const width = fill.style.width;
+                        fill.style.width = '0';
+                        setTimeout(() => {
+                            fill.style.width = width;
+                        }, 100);
+                    });
+                    progressObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const progressContainers = document.querySelectorAll('.progress-container');
+        progressContainers.forEach(container => {
+            progressObserver.observe(container);
+        });
+
+        // Initialize all progress bars
+        document.querySelectorAll('.progress-fill').forEach(fill => {
+            fill.style.width = fill.getAttribute('data-width') || '80%';
+        });
+    </script>
+</body>
+</html>

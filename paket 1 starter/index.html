@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pelajar | Kreatif & Modern</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS - MODERN COLOR BLOCKING */
+        :root {
+            --primary: #6366f1;
+            --hero-bg: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --about-bg: #ffffff;
+            --portfolio-bg: #f0f9ff; /* Biru sangat muda */
+            --contact-bg: #fdf2f8;   /* Pink sangat muda */
+            --footer-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Glassmorphism */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--hero-bg);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li { margin-left: 25px; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--hero-bg);
+            color: white;
+            padding: 0 8%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero span { color: #fde047; }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .btn-hero {
+            padding: 14px 40px;
+            background: #fff;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .btn-hero:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            height: 100%;
+        }
+
+        .hero-image img {
+            max-height: 85%;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+            -webkit-mask-image: linear-gradient(to top, transparent 0%, black 15%), 
+                                linear-gradient(to left, transparent 0%, black 10%);
+        }
+
+        /* Section Styling */
+        section { padding: 120px 8%; position: relative; }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        h2 span { border-bottom: 5px solid var(--primary); border-radius: 2px; }
+
+        /* About Section */
+        .about { background-color: var(--about-bg); }
+        .about p {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.15rem;
+            color: #475569;
+        }
+
+        /* Portfolio Section - UPDATED CSS FOR IMAGES */
+        .portfolio { background-color: var(--portfolio-bg); }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .card.show { opacity: 1; transform: translateY(0); }
+
+        .card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1); }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            overflow: hidden; /* Memastikan gambar tidak keluar dari area kartu */
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Rahasia agar gambar rapi & tidak gepeng */
+            transition: 0.5s;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1); /* Efek zoom saat kartu di-hover */
+        }
+
+        .card-info { padding: 25px; }
+        .card-info h3 { color: #1e293b; margin-bottom: 10px; }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--contact-bg);
+            text-align: center;
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #22c55e;
+            color: white;
+            padding: 16px 45px;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.3);
+        }
+
+        .wa-btn:hover { background-color: #16a34a; transform: translateY(-3px); }
+
+        /* Footer */
+        footer {
+            padding: 50px;
+            text-align: center;
+            background: var(--footer-bg);
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 120px; }
+            .hero-text { margin-bottom: 50px; }
+            .hero-image { justify-content: center; width: 100%; }
+            .hero h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) { nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MY.PORTFOLIO.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#portfolio">Karya</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1>Halo, Saya <br><span>Anaqueta Ayu G.A</span></h1>
+            <p>Pelajar SMK/SMA yang antusias dalam belajar teknologi dan desain kreatif untuk masa depan digital.</p>
+            <a href="#portfolio" class="btn-hero">Eksplorasi Karya</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEguKUvNj3n_qKB8qwA2YbnaeSxZGKnpFlbFA8RPxd5GQFkhswlGPe-rUZNFntCLpWRuMYQCW9XPvlfJS1EyAaD_-_ipKeDPXFpjoBQYx-uLHgTov6vmCjGI0V6ZW-rw5I5O1S1kWBUU6vx4W_b2tglzxcYadwllUldCRg4PhCF2NiBvLFcDgUg4p_cNANGH/w543-h732/girl.png" alt="Foto Profil">
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2><span>Tentang</span> Saya</h2>
+        <p>
+            Halo! Saya adalah seorang pelajar di Smkn 1 Tanjunganom. Saya memiliki ketertarikan besar dalam dunia kreatif. 
+            Saat ini saya sedang fokus mengasah kemampuan di bidang  Web Design dan UI & UX. 
+            Cita-cita saya adalah ingin menjadi seorang profesional yang bermanfaat bagi orang banyak melalui karya digital.
+        </p>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2>Karya <span>Saya</span></h2>
+        <div class="portfolio-grid">
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUC4Vny8wobU9Sqy6_3uJcRm2KnmQ-IPeoWO2upwIl3NtlanRI5wLuxPUB4gGh-frh5u6ZJALvwnCMRpN_m9OsZcpzl4p2YrGRUlWeyDIGtwfsbdEquuCmcj6oHIqZaMmgFDyYLN3FR7jHSGvVKWZ3DLRS2HNY3TsHw_E5tU64X8VF0AQ8bNW3IWQcdiQg/w535-h401/school%20web.jpg" alt="Website Sekolah">
+                </div>
+                <div class="card-info">
+                    <h3>Website Sekolah</h3>
+                    <p>Membantu mengembangkan tampilan landing page untuk tugas kelompok informatika.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikNVXzYs6qbDpppw9mM-dFMWeXTMfn6vSvFTZ7LeNtbwEwQhOZ1l0J0kFQsHv17d2vTwbAG8MYiAhXPU1G6hRW2v59A-JhrHEUU5HTONheSOXJarKBVCAkLxhm6a-qKj2n9L-9eqYIO-lrWcGL6r9rXi86jVHBqZm3iejdlbUCc5DIcc4HdF61CVIITLyn/w509-h509/Midnightmind.png" alt="Desain Logo">
+                </div>
+                <div class="card-info">
+                    <h3>Desain Logo</h3>
+                    <p>Membuat identitas visual untuk komunitas hobi di sekolah menggunakan Adobe Illustrator.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZTMrQoDT5_VrBL0j-D7wrgZKObqKgiPSqXxNk8DN-DeoPSrBJMr6LCCEJCjGkezJzjep4iNjyONH_gLzbLrCc6Uby78zY1kQxRk8fXxOW-SrStwixGVha7_3BgSVGmiWB7lOPjsKHdrm2jK92ueW8YhT9pzDTXfWEscJ1Tuxf1gAaYKLtYA9UqlMOpIBi/w528-h297/desain%20digital.jpg" alt="Desain Digital">
+                </div>
+                <div class="card-info">
+                    <h3>Desain Digital</h3>
+                    <p>Membuat berbagai macam desain melalui plaform digital seperti Canva, Figma atau lainnya .</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>let's <span>Discuss</span></h2>
+        <p style="margin-bottom: 30px; font-size: 1.1rem;">Intrested in collaborating or just saying hello? chat me!</p>
+        <a href="https://wa.me/628123456789?text=Halo!%20Saya%20tertarik%20dengan%20portofolio%20kamu." class="wa-btn" target="_blank">
+            Contact via WhatsApp
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MidnightMind Smart Beyond Light.</p>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
